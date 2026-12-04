@@ -42,9 +42,9 @@ podman run -d --name censo-sqlserver \
   mcr.microsoft.com/mssql/server:2022-latest
 ```
 
-## Configurar User Secrets y correr la API
+## Correr la API
 
-Ningún secreto queda guardado en `appsettings.json`. Antes de correr el proyecto se configuran los secretos locales:
+La configuración de desarrollo ya incluye la cadena de conexión local y la clave JWT en `appsettings.Development.json` y `appsettings.json` para que el proyecto pueda depurarse directo al clonar el repositorio. Si deseas usar otra instancia de SQL Server o una clave distinta, puedes sobreescribirla con User Secrets:
 
 ```bash
 cd api/Censo.Api
