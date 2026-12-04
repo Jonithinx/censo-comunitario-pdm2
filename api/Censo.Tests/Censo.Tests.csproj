@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="coverlet.collector" Version="6.0.4" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="sqlite-net-pcl" Version="1.11.285" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Censo.Domain\Censo.Domain.csproj" />
+    <ProjectReference Include="..\Censo.Application\Censo.Application.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\app\CensoApp\Models\LocalEntities.cs" Link="MauiModels\LocalEntities.cs" />
+    <Compile Include="..\..\app\CensoApp\Models\ApiModels.cs" Link="MauiModels\ApiModels.cs" />
+    <Compile Include="..\..\app\CensoApp\Services\Interfaces\IServices.cs" Link="MauiServices\IServices.cs" />
+    <Compile Include="..\..\app\CensoApp\ViewModels\BaseViewModel.cs" Link="MauiViewModels\BaseViewModel.cs" />
+    <Compile Include="..\..\app\CensoApp\ViewModels\LoginViewModel.cs" Link="MauiViewModels\LoginViewModel.cs" />
+    <Compile Include="..\..\app\CensoApp\ViewModels\PersonasListViewModel.cs" Link="MauiViewModels\PersonasListViewModel.cs" />
+  </ItemGroup>
+
+</Project>

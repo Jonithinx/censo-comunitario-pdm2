@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    xmlns:controls="clr-namespace:CensoApp.Controls"
+    x:Class="CensoApp.Views.PersonaFormPage"
+    x:Name="FormPage"
+    Title="{Binding TituloPagina}">
+
+    <ContentPage.Behaviors>
+        <toolkit:EventToCommandBehavior
+            BindingContext="{Binding Path=BindingContext, Source={x:Reference FormPage}}"
+            EventName="Appearing"
+            Command="{Binding InicializarCommand}" />
+    </ContentPage.Behaviors>
+
+    <Grid RowDefinitions="Auto,*">
+        <controls:OfflineBannerView Grid.Row="0" />
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="16" Spacing="14">
+                <Border Style="{StaticResource CardBorder}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Fotografía obligatoria" Style="{StaticResource SectionTitleLabel}" />
+                        <Border
+                            HeightRequest="180"
+                            StrokeShape="RoundRectangle 12"
+                            BackgroundColor="{AppThemeBinding Light={StaticResource PageBackgroundLight}, Dark={StaticResource PageBackgroundDark}}"
+                            StrokeThickness="1"
+                            Stroke="{AppThemeBinding Light={StaticResource BorderLight}, Dark={StaticResource BorderDark}}">
+                            <Image
+                                Source="{Binding FotoBase64, Converter={StaticResource Base64ToImageConverter}}"
+                                Aspect="AspectFill" />
+                        </Border>
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                            <Button Grid.Column="0" Text="Tomar foto" Style="{StaticResource SecondaryButton}" Command="{Binding TomarFotoCommand}" />
+                            <Button Grid.Column="1" Text="Galería" Style="{StaticResource SecondaryButton}" Command="{Binding ElegirGaleriaCommand}" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource CardBorder}">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="Datos personales" Style="{StaticResource SectionTitleLabel}" />
+
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="DNI formato 0000-0000-00000" FontAttributes="Bold" FontSize="13" />
+                            <Border Stroke="{AppThemeBinding Light={StaticResource BorderLight}, Dark={StaticResource BorderDark}}" StrokeShape="RoundRectangle 10" Padding="10,2">
+                                <Entry Placeholder="0501-1990-01234" Text="{Binding Dni}" MaxLength="15" />
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Nombres" FontAttributes="Bold" FontSize="13" />
+                            <Border Stroke="{AppThemeBinding Light={StaticResource BorderLight}, Dark={StaticResource BorderDark}}" StrokeShape="RoundRectangle 10" Padding="10,2">
+                                <Entry Placeholder="Ingrese nombres" Text="{Binding Nombres}" MaxLength="80" />
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Apellidos" FontAttributes="Bold" FontSize="13" />
+                            <Border Stroke="{AppThemeBinding Light={StaticResource BorderLight}, Dark={StaticResource BorderDark}}" StrokeShape="RoundRectangle 10" Padding="10,2">
+                                <Entry Placeholder="Ingrese apellidos" Text="{Binding Apellidos}" MaxLength="80" />
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                            <VerticalStackLayout Grid.Column="0" Spacing="4">
+                                <Label Text="Nacimiento" FontAttributes="Bold" FontSize="13" />
+                                <Border Stroke="{AppThemeBinding Light={StaticResource BorderLight}, Dark={StaticResource BorderDark}}" StrokeShape="RoundRectangle 10" Padding="8,2">
+                                    <DatePicker
+                                        Date="{Binding FechaNacimiento}"
+                                        MinimumDate="{Binding FechaMinima}"
+                                        MaximumDate="{Binding FechaMaxima}" />
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Grid.Column="1" Spacing="4">
+                                <Label Text="Sexo" FontAttributes="Bold" FontSize="13" />
+                                <Border Stroke="{AppThemeBinding Light={StaticResource BorderLight}, Dark={StaticResource BorderDark}}" StrokeShape="RoundRectangle 10" Padding="8,2">
+                                    <Picker ItemsSource="{Binding Sexos}" SelectedItem="{Binding SexoSeleccionado}" />
+                                </Border>
+                            </VerticalStackLayout>
+                        </Grid>
+
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Teléfono opcional formato 0000-0000" FontAttributes="Bold" FontSize="13" />
+                            <Border Stroke="{AppThemeBinding Light={StaticResource BorderLight}, Dark={StaticResource BorderDark}}" StrokeShape="RoundRectangle 10" Padding="10,2">
+                                <Entry Placeholder="9876-5432" Text="{Binding Telefono}" MaxLength="9" Keyboard="Telephone" />
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Sector" FontAttributes="Bold" FontSize="13" />
+                            <Border Stroke="{AppThemeBinding Light={StaticResource BorderLight}, Dark={StaticResource BorderDark}}" StrokeShape="RoundRectangle 10" Padding="8,2">
+                                <Picker
+                                    Title="Seleccione sector"
+                                    ItemsSource="{Binding Sectores}"
+                                    ItemDisplayBinding="{Binding Nombre}"
+                                    SelectedItem="{Binding SectorSeleccionado}" />
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Dirección exacta" FontAttributes="Bold" FontSize="13" />
+                            <Border Stroke="{AppThemeBinding Light={StaticResource BorderLight}, Dark={StaticResource BorderDark}}" StrokeShape="RoundRectangle 10" Padding="10,2">
+                                <Entry Placeholder="Bloque, calle y número de casa" Text="{Binding Direccion}" MaxLength="200" />
+                            </Border>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource CardBorder}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Ubicación GPS" Style="{StaticResource SectionTitleLabel}" />
+                        <Label Text="{Binding EstadoUbicacion}" Style="{StaticResource MutedLabel}" />
+                        <Label
+                            Text="{Binding AdvertenciaGps}"
+                            TextColor="{StaticResource AccentWarning}"
+                            FontSize="13"
+                            IsVisible="{Binding AdvertenciaGps, Converter={StaticResource StringNotEmptyConverter}}" />
+                        <Button
+                            Text="Capturar ubicación GPS"
+                            Style="{StaticResource SecondaryButton}"
+                            Command="{Binding CapturarUbicacionCommand}"
+                            IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Label
+                    Text="{Binding MensajeError}"
+                    TextColor="{StaticResource AccentDanger}"
+                    FontSize="13"
+                    IsVisible="{Binding MensajeError, Converter={StaticResource StringNotEmptyConverter}}" />
+
+                <Button
+                    Text="Guardar registro"
+                    Style="{StaticResource PrimaryButton}"
+                    Command="{Binding GuardarCommand}"
+                    IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}}" />
+
+                <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" Color="{StaticResource Primary}" />
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

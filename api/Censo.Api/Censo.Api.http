@@ -1,0 +1,173 @@
+@baseUrl = http://localhost:5000
+@tokenAdmin = REEMPLAZAR_CON_TOKEN_ADMIN
+@tokenEncuestador = REEMPLAZAR_CON_TOKEN_ENCUESTADOR
+@personaId = 11111111-1111-1111-1111-111111111111
+@fotoPngValida = iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==
+
+###
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "nombreUsuario": "admin",
+  "password": "Admin2026!"
+}
+
+###
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "nombreUsuario": "encuestador1",
+  "password": "Censo2026!"
+}
+
+###
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "nombreUsuario": "admin",
+  "password": "ClaveIncorrecta"
+}
+
+###
+GET {{baseUrl}}/api/auth/me
+Authorization: Bearer {{tokenAdmin}}
+
+###
+GET {{baseUrl}}/api/auth/me
+
+###
+GET {{baseUrl}}/api/sectores
+Authorization: Bearer {{tokenAdmin}}
+
+###
+POST {{baseUrl}}/api/personas
+Authorization: Bearer {{tokenAdmin}}
+Content-Type: application/json
+
+{
+  "id": "{{personaId}}",
+  "dni": "0501-1990-01234",
+  "nombres": "Ana Sofía",
+  "apellidos": "Martínez Cruz",
+  "fechaNacimiento": "1990-05-14",
+  "sexo": "Femenino",
+  "telefono": "9876-5432",
+  "sectorId": 1,
+  "direccion": "Calle principal bloque 4 casa 12, colonia Rivera Hernández",
+  "fotoBase64": "{{fotoPngValida}}",
+  "latitud": 15.5042,
+  "longitud": -88.0251
+}
+
+###
+POST {{baseUrl}}/api/personas
+Authorization: Bearer {{tokenAdmin}}
+Content-Type: application/json
+
+{
+  "id": "22222222-2222-2222-2222-222222222222",
+  "dni": "0501-1990-01234",
+  "nombres": "Duplicado",
+  "apellidos": "Prueba Conflicto",
+  "fechaNacimiento": "1992-01-10",
+  "sexo": "Masculino",
+  "telefono": "9123-4567",
+  "sectorId": 1,
+  "direccion": "Pasaje 2 casa 5",
+  "fotoBase64": "{{fotoPngValida}}",
+  "latitud": 15.5042,
+  "longitud": -88.0251
+}
+
+###
+POST {{baseUrl}}/api/personas
+Authorization: Bearer {{tokenAdmin}}
+Content-Type: application/json
+
+{
+  "id": "33333333-3333-3333-3333-333333333333",
+  "dni": "0501-1995-09999",
+  "nombres": "Coordenada",
+  "apellidos": "Fuera De Honduras",
+  "fechaNacimiento": "1995-03-20",
+  "sexo": "Masculino",
+  "telefono": "9123-4567",
+  "sectorId": 2,
+  "direccion": "Calle norte 10",
+  "fotoBase64": "{{fotoPngValida}}",
+  "latitud": 25.7617,
+  "longitud": -80.1918
+}
+
+###
+GET {{baseUrl}}/api/personas?search=Ana&sectorId=1&page=1&pageSize=20
+Authorization: Bearer {{tokenAdmin}}
+
+###
+GET {{baseUrl}}/api/personas/{{personaId}}
+Authorization: Bearer {{tokenAdmin}}
+
+###
+GET {{baseUrl}}/api/personas/99999999-9999-9999-9999-999999999999
+Authorization: Bearer {{tokenAdmin}}
+
+###
+PUT {{baseUrl}}/api/personas/{{personaId}}
+Authorization: Bearer {{tokenAdmin}}
+Content-Type: application/json
+
+{
+  "dni": "0501-1990-01234",
+  "nombres": "Ana Sofía",
+  "apellidos": "Martínez de López",
+  "fechaNacimiento": "1990-05-14",
+  "sexo": "Femenino",
+  "telefono": "9876-5432",
+  "sectorId": 1,
+  "direccion": "Calle principal bloque 4 casa 12, colonia Rivera Hernández",
+  "fotoBase64": "{{fotoPngValida}}",
+  "latitud": 15.5042,
+  "longitud": -88.0251
+}
+
+###
+PUT {{baseUrl}}/api/personas/{{personaId}}
+Authorization: Bearer {{tokenEncuestador}}
+Content-Type: application/json
+
+{
+  "dni": "0501-1990-01234",
+  "nombres": "Intento Sin Permiso",
+  "apellidos": "Martínez Cruz",
+  "fechaNacimiento": "1990-05-14",
+  "sexo": "Femenino",
+  "telefono": "9876-5432",
+  "sectorId": 1,
+  "direccion": "Calle principal bloque 4 casa 12",
+  "fotoBase64": "{{fotoPngValida}}",
+  "latitud": 15.5042,
+  "longitud": -88.0251
+}
+
+###
+GET {{baseUrl}}/api/personas/cambios?desde=2026-01-01T00:00:00Z
+Authorization: Bearer {{tokenAdmin}}
+
+###
+GET {{baseUrl}}/api/reportes/resumen
+Authorization: Bearer {{tokenAdmin}}
+
+###
+GET {{baseUrl}}/api/reportes/resumen
+Authorization: Bearer {{tokenEncuestador}}
+
+###
+DELETE {{baseUrl}}/api/personas/{{personaId}}
+Authorization: Bearer {{tokenEncuestador}}
+
+###
+DELETE {{baseUrl}}/api/personas/{{personaId}}
+Authorization: Bearer {{tokenAdmin}}

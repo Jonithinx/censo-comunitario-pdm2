@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    xmlns:controls="clr-namespace:CensoApp.Controls"
+    x:Class="CensoApp.Views.LoginPage"
+    x:Name="LoginView"
+    Shell.NavBarIsVisible="False">
+
+    <ContentPage.Behaviors>
+        <toolkit:EventToCommandBehavior
+            BindingContext="{Binding Path=BindingContext, Source={x:Reference LoginView}}"
+            EventName="Appearing"
+            Command="{Binding InicializarCommand}" />
+    </ContentPage.Behaviors>
+
+    <Grid RowDefinitions="Auto,*">
+        <controls:OfflineBannerView Grid.Row="0" />
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="24,48,24,24" Spacing="20" VerticalOptions="Center">
+                <Border
+                    WidthRequest="84"
+                    HeightRequest="84"
+                    StrokeShape="RoundRectangle 22"
+                    BackgroundColor="{StaticResource Primary}"
+                    HorizontalOptions="Center"
+                    StrokeThickness="0">
+                    <Label
+                        Text="RH"
+                        FontSize="32"
+                        FontAttributes="Bold"
+                        TextColor="White"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center" />
+                </Border>
+
+                <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                    <Label Text="Censo Comunitario" Style="{StaticResource HeadlineLabel}" HorizontalTextAlignment="Center" />
+                    <Label Text="Colonia Rivera Hernández - San Pedro Sula" Style="{StaticResource MutedLabel}" HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+
+                <Border Style="{StaticResource CardBorder}" Padding="18">
+                    <VerticalStackLayout Spacing="14">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Usuario" FontAttributes="Bold" FontSize="13" />
+                            <Border Stroke="{AppThemeBinding Light={StaticResource BorderLight}, Dark={StaticResource BorderDark}}" StrokeShape="RoundRectangle 10" Padding="10,2">
+                                <Entry
+                                    Placeholder="Ingrese su usuario"
+                                    Text="{Binding NombreUsuario}"
+                                    ReturnType="Next" />
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Contraseña" FontAttributes="Bold" FontSize="13" />
+                            <Border Stroke="{AppThemeBinding Light={StaticResource BorderLight}, Dark={StaticResource BorderDark}}" StrokeShape="RoundRectangle 10" Padding="10,2">
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                    <Entry
+                                        Grid.Column="0"
+                                        Placeholder="Ingrese su contraseña"
+                                        Text="{Binding Password}"
+                                        IsPassword="{Binding OcultarPassword}"
+                                        ReturnType="Done" />
+                                    <Button
+                                        Grid.Column="1"
+                                        Text="{Binding TextoBotonPassword}"
+                                        Command="{Binding AlternarVisibilidadPasswordCommand}"
+                                        BackgroundColor="Transparent"
+                                        TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"
+                                        FontSize="13"
+                                        FontAttributes="Bold"
+                                        Padding="6,0" />
+                                </Grid>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <HorizontalStackLayout Spacing="8" VerticalOptions="Center">
+                            <CheckBox IsChecked="{Binding RecordarUsuario}" Color="{StaticResource Primary}" />
+                            <Label Text="Recordar usuario en este dispositivo" VerticalOptions="Center" Style="{StaticResource MutedLabel}" />
+                        </HorizontalStackLayout>
+
+                        <Label
+                            Text="{Binding MensajeError}"
+                            TextColor="{StaticResource AccentDanger}"
+                            FontSize="13"
+                            IsVisible="{Binding MensajeError, Converter={StaticResource StringNotEmptyConverter}}" />
+
+                        <Button
+                            Text="Iniciar sesión"
+                            Style="{StaticResource PrimaryButton}"
+                            Command="{Binding IniciarSesionCommand}"
+                            IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}}" />
+
+                        <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" Color="{StaticResource Primary}" />
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

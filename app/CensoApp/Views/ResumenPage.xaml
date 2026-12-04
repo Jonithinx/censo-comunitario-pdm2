@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    xmlns:controls="clr-namespace:CensoApp.Controls"
+    x:Class="CensoApp.Views.ResumenPage"
+    x:Name="ResumenView"
+    Title="Resumen del censo">
+
+    <ContentPage.Behaviors>
+        <toolkit:EventToCommandBehavior
+            BindingContext="{Binding Path=BindingContext, Source={x:Reference ResumenView}}"
+            EventName="Appearing"
+            Command="{Binding CargarCommand}" />
+    </ContentPage.Behaviors>
+
+    <Grid RowDefinitions="Auto,*">
+        <controls:OfflineBannerView Grid.Row="0" />
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="16" Spacing="14">
+                <Border BackgroundColor="{StaticResource Primary}" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="18">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Total de personas censadas" TextColor="#CCFBF1" FontSize="14" />
+                        <Label Text="{Binding TotalPersonas}" TextColor="White" FontSize="38" FontAttributes="Bold" />
+                        <Label Text="Colonia Rivera Hernández - San Pedro Sula" TextColor="#CCFBF1" FontSize="12" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Label
+                    Text="{Binding MensajeError}"
+                    TextColor="{StaticResource AccentDanger}"
+                    FontSize="13"
+                    IsVisible="{Binding MensajeError, Converter={StaticResource StringNotEmptyConverter}}" />
+
+                <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" Color="{StaticResource Primary}" />
+
+                <Border Style="{StaticResource CardBorder}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Totales por sector" Style="{StaticResource SectionTitleLabel}" />
+                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding PorSector}" Spacing="6">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid ColumnDefinitions="*,Auto" Padding="0,4">
+                                        <Label Grid.Column="0" Text="{Binding Categoria}" />
+                                        <Label Grid.Column="1" Text="{Binding Cantidad}" FontAttributes="Bold" TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource CardBorder}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Totales por sexo" Style="{StaticResource SectionTitleLabel}" />
+                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding PorSexo}" Spacing="6">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid ColumnDefinitions="*,Auto" Padding="0,4">
+                                        <Label Grid.Column="0" Text="{Binding Categoria}" />
+                                        <Label Grid.Column="1" Text="{Binding Cantidad}" FontAttributes="Bold" TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource CardBorder}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Totales por rango de edad" Style="{StaticResource SectionTitleLabel}" />
+                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding PorRangoEdad}" Spacing="6">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid ColumnDefinitions="*,Auto" Padding="0,4">
+                                        <Label Grid.Column="0" Text="{Binding Categoria}" />
+                                        <Label Grid.Column="1" Text="{Binding Cantidad}" FontAttributes="Bold" TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Button
+                    Text="Exportar resumen a CSV y compartir"
+                    Style="{StaticResource PrimaryButton}"
+                    Command="{Binding ExportarCsvCommand}" />
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

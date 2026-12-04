@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:maps="http://schemas.microsoft.com/dotnet/2021/maui/maps"
+    xmlns:sensors="clr-namespace:Microsoft.Maui.Devices.Sensors;assembly=Microsoft.Maui.Essentials"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    xmlns:controls="clr-namespace:CensoApp.Controls"
+    x:Class="CensoApp.Views.MapaPage"
+    x:Name="MapaView"
+    Title="Mapa de viviendas censadas">
+
+    <ContentPage.Behaviors>
+        <toolkit:EventToCommandBehavior
+            BindingContext="{Binding Path=BindingContext, Source={x:Reference MapaView}}"
+            EventName="Appearing"
+            Command="{Binding CargarCommand}" />
+    </ContentPage.Behaviors>
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto">
+        <controls:OfflineBannerView Grid.Row="0" />
+
+        <Border Grid.Row="1" Style="{StaticResource CardBorder}" Margin="14,10,14,8" Padding="10">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                <Picker
+                    Grid.Column="0"
+                    Title="Filtrar por sector"
+                    ItemsSource="{Binding Sectores}"
+                    ItemDisplayBinding="{Binding Nombre}"
+                    SelectedItem="{Binding SectorSeleccionado}" />
+                <Label
+                    Grid.Column="1"
+                    Text="{Binding TotalConUbicacion, StringFormat='{0} pines'}"
+                    VerticalOptions="Center"
+                    FontAttributes="Bold"
+                    TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="2" Style="{StaticResource CardBorder}" Margin="14,0,14,8" Padding="0" StrokeShape="RoundRectangle 14">
+            <maps:Map
+                ItemsSource="{Binding Pines}"
+                IsShowingUser="False"
+                MapType="Street">
+                <x:Arguments>
+                    <maps:MapSpan>
+                        <x:Arguments>
+                            <sensors:Location>
+                                <x:Arguments>
+                                    <x:Double>15.505</x:Double>
+                                    <x:Double>-88.015</x:Double>
+                                </x:Arguments>
+                            </sensors:Location>
+                            <x:Double>0.03</x:Double>
+                            <x:Double>0.03</x:Double>
+                        </x:Arguments>
+                    </maps:MapSpan>
+                </x:Arguments>
+                <maps:Map.ItemTemplate>
+                    <DataTemplate>
+                        <maps:Pin
+                            Location="{Binding Location}"
+                            Label="{Binding Label}"
+                            Address="{Binding Address}" />
+                    </DataTemplate>
+                </maps:Map.ItemTemplate>
+            </maps:Map>
+        </Border>
+
+        <Border Grid.Row="3" Style="{StaticResource CardBorder}" Margin="14,0,14,14" Padding="12">
+            <VerticalStackLayout Spacing="8">
+                <Label Text="Viviendas georreferenciadas" Style="{StaticResource SectionTitleLabel}" />
+                <CollectionView ItemsSource="{Binding Pines}" HeightRequest="190" SelectionMode="None">
+                    <CollectionView.EmptyView>
+                        <Label Text="No hay viviendas con coordenadas para el sector seleccionado." Style="{StaticResource MutedLabel}" />
+                    </CollectionView.EmptyView>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid ColumnDefinitions="*,Auto" Padding="0,6" ColumnSpacing="8">
+                                <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                    <Label Text="{Binding Label}" FontAttributes="Bold" FontSize="14" LineBreakMode="TailTruncation" />
+                                    <Label Text="{Binding Address}" Style="{StaticResource MutedLabel}" FontSize="12" LineBreakMode="TailTruncation" />
+                                    <Label Text="{Binding CoordenadasTexto}" FontSize="12" TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+                                </VerticalStackLayout>
+                                <Button
+                                    Grid.Column="1"
+                                    Text="Abrir"
+                                    Command="{Binding Source={x:Reference MapaView}, Path=BindingContext.AbrirPinEnMapaExternoCommand}"
+                                    CommandParameter="{Binding .}"
+                                    Style="{StaticResource SecondaryButton}"
+                                    HeightRequest="36"
+                                    Padding="12,0"
+                                    VerticalOptions="Center" />
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
+</ContentPage>

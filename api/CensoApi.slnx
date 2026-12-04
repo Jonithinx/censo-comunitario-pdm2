@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="Censo.Api/Censo.Api.csproj" />
+  <Project Path="Censo.Application/Censo.Application.csproj" />
+  <Project Path="Censo.Domain/Censo.Domain.csproj" />
+  <Project Path="Censo.Infrastructure/Censo.Infrastructure.csproj" />
+  <Project Path="Censo.Tests/Censo.Tests.csproj" />
+</Solution>

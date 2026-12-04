@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="CensoApp.Controls.OfflineBannerView"
+    IsVisible="{Binding SinConexion}">
+    <Grid BackgroundColor="#B45309" Padding="12,8">
+        <Label
+            Text="Modo sin conexión activo - los cambios se sincronizarán al recuperar red"
+            TextColor="White"
+            FontSize="12"
+            FontAttributes="Bold"
+            HorizontalTextAlignment="Center" />
+    </Grid>
+</ContentView>
+

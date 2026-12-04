@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    xmlns:controls="clr-namespace:CensoApp.Controls"
+    x:Class="CensoApp.Views.PersonasListPage"
+    x:Name="ListaPage"
+    Title="Censo Rivera Hernández">
+
+    <ContentPage.Behaviors>
+        <toolkit:EventToCommandBehavior
+            BindingContext="{Binding Path=BindingContext, Source={x:Reference ListaPage}}"
+            EventName="Appearing"
+            Command="{Binding CargarCommand}" />
+    </ContentPage.Behaviors>
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Mapa" Command="{Binding IrAMapaCommand}" />
+        <ToolbarItem Text="Pendientes" Command="{Binding IrAPendientesCommand}" />
+        <ToolbarItem Text="Salir" Command="{Binding CerrarSesionCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*">
+        <controls:OfflineBannerView Grid.Row="0" />
+
+        <VerticalStackLayout Grid.Row="1" Padding="14,10,14,6" Spacing="8">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                <VerticalStackLayout Grid.Column="0">
+                    <Label Text="{Binding NombreUsuarioActual}" FontAttributes="Bold" FontSize="15" />
+                    <Label Text="{Binding RolUsuarioActual}" Style="{StaticResource MutedLabel}" />
+                </VerticalStackLayout>
+
+                <HorizontalStackLayout Grid.Column="1" Spacing="6" VerticalOptions="Center">
+                    <Button
+                        Text="Resumen"
+                        Command="{Binding IrAResumenCommand}"
+                        IsVisible="{Binding EsAdministrador}"
+                        Style="{StaticResource SecondaryButton}"
+                        HeightRequest="36"
+                        Padding="12,0" />
+                    <Button
+                        Text="{Binding TotalPendientes, StringFormat='Sync: {0}'}"
+                        Command="{Binding IrAPendientesCommand}"
+                        IsVisible="{Binding TienePendientes}"
+                        BackgroundColor="{StaticResource AccentWarning}"
+                        TextColor="White"
+                        FontSize="12"
+                        FontAttributes="Bold"
+                        CornerRadius="10"
+                        HeightRequest="36"
+                        Padding="10,0" />
+                </HorizontalStackLayout>
+            </Grid>
+
+            <Grid ColumnDefinitions="*,140" ColumnSpacing="8">
+                <Border Grid.Column="0" Style="{StaticResource CardBorder}" Padding="8,2">
+                    <Entry
+                        Placeholder="Buscar por DNI o nombre"
+                        Text="{Binding TextoBusqueda}"
+                        ClearButtonVisibility="WhileEditing" />
+                </Border>
+                <Border Grid.Column="1" Style="{StaticResource CardBorder}" Padding="8,2">
+                    <Picker
+                        Title="Sector"
+                        ItemsSource="{Binding Sectores}"
+                        ItemDisplayBinding="{Binding Nombre}"
+                        SelectedItem="{Binding SectorSeleccionado}" />
+                </Border>
+            </Grid>
+        </VerticalStackLayout>
+
+        <ActivityIndicator
+            Grid.Row="2"
+            IsRunning="{Binding IsBusy}"
+            IsVisible="{Binding IsBusy}"
+            Color="{StaticResource Primary}"
+            Margin="0,2" />
+
+        <Grid Grid.Row="3">
+            <RefreshView IsRefreshing="{Binding IsRefreshing}" Command="{Binding RefrescarCommand}">
+                <CollectionView
+                    ItemsSource="{Binding Personas}"
+                    Margin="14,4,14,80"
+                    SelectionMode="None">
+                    <CollectionView.EmptyView>
+                        <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Padding="32" Spacing="8">
+                            <Label Text="Sin personas registradas" Style="{StaticResource SectionTitleLabel}" HorizontalTextAlignment="Center" />
+                            <Label Text="Toque el botón inferior para registrar una persona censada." Style="{StaticResource MutedLabel}" HorizontalTextAlignment="Center" />
+                        </VerticalStackLayout>
+                    </CollectionView.EmptyView>
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource CardBorder}" Margin="0,0,0,10" Padding="12">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding Source={x:Reference ListaPage}, Path=BindingContext.IrADetalleCommand}"
+                                        CommandParameter="{Binding .}" />
+                                </Border.GestureRecognizers>
+
+                                <Grid ColumnDefinitions="64,*,Auto" ColumnSpacing="12">
+                                    <Border
+                                        Grid.Column="0"
+                                        WidthRequest="64"
+                                        HeightRequest="64"
+                                        StrokeShape="RoundRectangle 12"
+                                        StrokeThickness="0"
+                                        BackgroundColor="{AppThemeBinding Light={StaticResource BorderLight}, Dark={StaticResource BorderDark}}">
+                                        <Image
+                                            Source="{Binding FotoBase64, Converter={StaticResource Base64ToImageConverter}}"
+                                            Aspect="AspectFill"
+                                            WidthRequest="64"
+                                            HeightRequest="64" />
+                                    </Border>
+
+                                    <VerticalStackLayout Grid.Column="1" Spacing="3" VerticalOptions="Center">
+                                        <Label Text="{Binding NombreCompleto}" FontAttributes="Bold" FontSize="16" LineBreakMode="TailTruncation" />
+                                        <Label Text="{Binding Dni, StringFormat='DNI: {0}'}" Style="{StaticResource MutedLabel}" />
+                                        <Label Text="{Binding SectorNombre, StringFormat='Sector {0}'}" FontSize="13" TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" FontAttributes="Bold" />
+                                    </VerticalStackLayout>
+
+                                    <Border
+                                        Grid.Column="2"
+                                        IsVisible="{Binding EsPendiente}"
+                                        BackgroundColor="{Binding EstadoSync, Converter={StaticResource SyncStatusColorConverter}}"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 8"
+                                        Padding="8,4"
+                                        VerticalOptions="Start">
+                                        <Label Text="Pendiente" TextColor="White" FontSize="11" FontAttributes="Bold" />
+                                    </Border>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </RefreshView>
+
+            <Button
+                Text="+"
+                Command="{Binding IrACrearCommand}"
+                BackgroundColor="{StaticResource Primary}"
+                TextColor="White"
+                FontSize="28"
+                FontAttributes="Bold"
+                WidthRequest="60"
+                HeightRequest="60"
+                CornerRadius="30"
+                HorizontalOptions="End"
+                VerticalOptions="End"
+                Margin="0,0,20,20" />
+        </Grid>
+    </Grid>
+</ContentPage>

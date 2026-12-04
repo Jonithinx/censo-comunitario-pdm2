@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    xmlns:controls="clr-namespace:CensoApp.Controls"
+    x:Class="CensoApp.Views.PendientesPage"
+    x:Name="PendientesView"
+    Title="Registros pendientes">
+
+    <ContentPage.Behaviors>
+        <toolkit:EventToCommandBehavior
+            BindingContext="{Binding Path=BindingContext, Source={x:Reference PendientesView}}"
+            EventName="Appearing"
+            Command="{Binding CargarCommand}" />
+    </ContentPage.Behaviors>
+
+    <Grid RowDefinitions="Auto,Auto,*">
+        <controls:OfflineBannerView Grid.Row="0" />
+
+        <Border Grid.Row="1" Style="{StaticResource CardBorder}" Margin="14,12,14,8">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Sincronización local" Style="{StaticResource SectionTitleLabel}" />
+                <Label Text="{Binding EstadoResumen}" Style="{StaticResource MutedLabel}" />
+                <Button
+                    Text="Sincronizar ahora"
+                    Style="{StaticResource PrimaryButton}"
+                    Command="{Binding SincronizarAhoraCommand}"
+                    IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}}" />
+                <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" Color="{StaticResource Primary}" />
+            </VerticalStackLayout>
+        </Border>
+
+        <CollectionView Grid.Row="2" ItemsSource="{Binding Pendientes}" Margin="14,4,14,16" SelectionMode="None">
+            <CollectionView.EmptyView>
+                <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Padding="32" Spacing="8">
+                    <Label Text="Sin pendientes" Style="{StaticResource SectionTitleLabel}" HorizontalTextAlignment="Center" />
+                    <Label Text="Todos los registros locales ya fueron enviados al servidor." Style="{StaticResource MutedLabel}" HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Style="{StaticResource CardBorder}" Margin="0,0,0,10">
+                        <VerticalStackLayout Spacing="6">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Grid.Column="0" Text="{Binding NombreCompleto}" FontAttributes="Bold" FontSize="16" />
+                                <Border
+                                    Grid.Column="1"
+                                    BackgroundColor="{Binding EstadoSync, Converter={StaticResource SyncStatusColorConverter}}"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 8"
+                                    Padding="8,4">
+                                    <Label Text="{Binding EstadoSyncTexto}" TextColor="White" FontSize="11" FontAttributes="Bold" />
+                                </Border>
+                            </Grid>
+                            <Label Text="{Binding Dni, StringFormat='DNI: {0}'}" Style="{StaticResource MutedLabel}" />
+                            <Label Text="{Binding SectorNombre, StringFormat='Sector: {0}'}" Style="{StaticResource MutedLabel}" />
+                            <Label
+                                Text="{Binding UltimoErrorSync, StringFormat='Resultado: {0}'}"
+                                TextColor="{StaticResource AccentDanger}"
+                                FontSize="12"
+                                IsVisible="{Binding UltimoErrorSync, Converter={StaticResource StringNotEmptyConverter}}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

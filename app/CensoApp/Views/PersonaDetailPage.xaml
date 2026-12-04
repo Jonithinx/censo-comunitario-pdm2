@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    xmlns:controls="clr-namespace:CensoApp.Controls"
+    x:Class="CensoApp.Views.PersonaDetailPage"
+    x:Name="DetallePage"
+    Title="Detalle de persona">
+
+    <ContentPage.Behaviors>
+        <toolkit:EventToCommandBehavior
+            BindingContext="{Binding Path=BindingContext, Source={x:Reference DetallePage}}"
+            EventName="Appearing"
+            Command="{Binding CargarCommand}" />
+    </ContentPage.Behaviors>
+
+    <Grid RowDefinitions="Auto,*">
+        <controls:OfflineBannerView Grid.Row="0" />
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="16" Spacing="14">
+                <Border Style="{StaticResource CardBorder}" Padding="0" HeightRequest="260" StrokeShape="RoundRectangle 16">
+                    <Image
+                        Source="{Binding Persona.FotoBase64, Converter={StaticResource Base64ToImageConverter}}"
+                        Aspect="AspectFill"
+                        HeightRequest="260" />
+                </Border>
+
+                <Border Style="{StaticResource CardBorder}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="{Binding Persona.NombreCompleto}" Style="{StaticResource HeadlineLabel}" />
+                        <Label Text="{Binding Persona.Dni, StringFormat='DNI: {0}'}" FontAttributes="Bold" />
+                        <Label Text="{Binding Persona.Edad, StringFormat='Edad calculada: {0} años'}" />
+                        <Label Text="{Binding Persona.FechaNacimientoIso, StringFormat='Fecha de nacimiento: {0}'}" Style="{StaticResource MutedLabel}" />
+                        <Label Text="{Binding Persona.Sexo, StringFormat='Sexo: {0}'}" />
+                        <Label Text="{Binding Persona.SectorNombre, StringFormat='Sector: {0}'}" />
+                        <Label Text="{Binding Persona.Direccion, StringFormat='Dirección: {0}'}" />
+                        <Label Text="{Binding Persona.Telefono, StringFormat='Teléfono: {0}'}" IsVisible="{Binding Persona.TieneTelefono}" />
+                        <Label Text="{Binding CoordenadasTexto}" Style="{StaticResource MutedLabel}" />
+                        <Label Text="{Binding Persona.EstadoSyncTexto, StringFormat='Estado: {0}'}" FontAttributes="Bold" TextColor="{Binding Persona.EstadoSync, Converter={StaticResource SyncStatusColorConverter}}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <Button
+                        Grid.Column="0"
+                        Text="Ver en mapa"
+                        Style="{StaticResource SecondaryButton}"
+                        Command="{Binding VerEnMapaCommand}"
+                        IsVisible="{Binding Persona.TieneUbicacion}" />
+                    <Button
+                        Grid.Column="1"
+                        Text="Llamar"
+                        Style="{StaticResource SecondaryButton}"
+                        Command="{Binding LlamarCommand}"
+                        IsVisible="{Binding Persona.TieneTelefono}" />
+                </Grid>
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <Button
+                        Grid.Column="0"
+                        Text="Editar"
+                        Style="{StaticResource PrimaryButton}"
+                        Command="{Binding EditarCommand}"
+                        IsVisible="{Binding PuedeEditar}" />
+                    <Button
+                        Grid.Column="1"
+                        Text="Eliminar"
+                        Style="{StaticResource DangerButton}"
+                        Command="{Binding EliminarCommand}"
+                        IsVisible="{Binding PuedeEliminar}" />
+                </Grid>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>
