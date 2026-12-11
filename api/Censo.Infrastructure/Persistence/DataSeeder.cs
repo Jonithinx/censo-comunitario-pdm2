@@ -9,7 +9,14 @@ public static class DataSeeder
 {
     public static async Task SeedAsync(CensoDbContext context, IPasswordHasher passwordHasher, CancellationToken cancellationToken = default)
     {
-        await context.Database.MigrateAsync(cancellationToken);
+        if (context.Database.IsSqlServer())
+        {
+            await context.Database.MigrateAsync(cancellationToken);
+        }
+        else
+        {
+            await context.Database.EnsureCreatedAsync(cancellationToken);
+        }
 
         if (!await context.Sectores.AnyAsync(cancellationToken))
         {
@@ -59,4 +66,3 @@ public static class DataSeeder
         }
     }
 }
-
