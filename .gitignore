@@ -8,4 +8,5 @@ obj/
 *.tmp
 *.log
 secrets.json
+entrega/
 !app/CensoApp/censo-release.keystore
